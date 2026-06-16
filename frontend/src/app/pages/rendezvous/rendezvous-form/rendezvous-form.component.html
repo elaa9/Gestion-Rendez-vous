@@ -1,0 +1,66 @@
+ <div class="container animate-fade-in" style="max-width: 800px;">
+      <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 30px;">
+        <a routerLink="/rendezvous" class="btn btn-outline" style="padding: 10px;"><i class="bi bi-arrow-left"></i></a>
+        <h1>{{ isEdit ? 'Modifier le Rendez-vous' : 'Prendre Rendez-vous' }}</h1>
+      </div>
+
+      <div class="glass-card" style="padding: 30px;">
+        <form (ngSubmit)="saveRV()" #f="ngForm">
+          <div style="margin-bottom: 20px;">
+            <label>Patient <span style="color: var(--danger);">*</span></label>
+            <select [(ngModel)]="rv.patient" name="patient" required #patient="ngModel">
+              <option value="" disabled selected>Sélectionner un patient</option>
+              <option *ngFor="let p of patients" [value]="p._id">
+                {{ p.nom }} {{ p.prenom }} ({{ p.telephone }})
+              </option>
+            </select>
+            <div style="margin-top: 10px; font-size: 0.85rem;">
+               <a routerLink="/patients/new" style="color: var(--primary); text-decoration: none;">+ Nouveau patient</a>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+              <label>Date <span style="color: var(--danger);">*</span></label>
+              <input type="date" [(ngModel)]="rv.date" name="date" required #date="ngModel">
+            </div>
+            <div>
+              <label>Heure <span style="color: var(--danger);">*</span></label>
+              <input type="time" [(ngModel)]="rv.heure" name="heure" required #heure="ngModel">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+              <label>Médecin <span style="color: var(--danger);">*</span></label>
+              <select [(ngModel)]="rv.medecin" name="medecin" required #medecin="ngModel">
+                <option value="" disabled selected>Choisir un médecin</option>
+                <option *ngFor="let m of medecins" [value]="m._id">
+                  Dr. {{ m.nom }} ({{ m.specialite }})
+                </option>
+              </select>
+            </div>
+            <div>
+              <label>Statut</label>
+              <select [(ngModel)]="rv.statut" name="statut">
+                <option value="En attente">En attente</option>
+                <option value="Confirmé">Confirmé</option>
+                <option value="Annulé">Annulé</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 30px;">
+            <label>Motif de consultation <span style="color: var(--danger);">*</span></label>
+            <textarea [(ngModel)]="rv.motif" name="motif" rows="3" required #motif="ngModel"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button type="button" routerLink="/rendezvous" class="btn btn-outline">Annuler</button>
+            <button type="submit" [disabled]="f.invalid" class="btn btn-primary">
+              {{ isEdit ? 'Mettre à jour' : 'Confirmer le rendez-vous' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

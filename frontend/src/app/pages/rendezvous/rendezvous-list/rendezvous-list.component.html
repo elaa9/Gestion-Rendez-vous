@@ -1,0 +1,109 @@
+<div class="container animate-fade-in">
+  <header class="page-header">
+    <div>
+      <h1>Agenda Médical</h1>
+      <p class="subtitle">Consultez et gérez le planning des consultations.</p>
+    </div>
+    <a routerLink="/rendezvous/new" class="btn btn-primary">
+      <lucide-icon [name]="CalendarPlus"></lucide-icon>
+      <span>Programmer un RDV</span>
+    </a>
+  </header>
+
+  <!-- Filtres Avancés -->
+  <div class="glass-card filters-card">
+    <div class="filter-group">
+      <div class="filter-item">
+        <label>Date du rendez-vous</label>
+        <div class="input-with-icon">
+          <lucide-icon [name]="CalendarIcon"></lucide-icon>
+          <input type="date" [(ngModel)]="filterDate" (change)="onFilter()">
+        </div>
+      </div>
+      <div class="filter-item">
+        <label>Médecin</label>
+        <div class="input-with-icon">
+          <lucide-icon [name]="UserRound"></lucide-icon>
+          <select [(ngModel)]="filterMedecin" (change)="onFilter()">
+            <option value="">Tous les médecins</option>
+            <option *ngFor="let m of medecins" [value]="m._id">Dr. {{ m.nom }} ({{ m.specialite }})</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button (click)="resetFilter()" class="btn btn-outline">
+          <lucide-icon [name]="RotateCcw"></lucide-icon> <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-card table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Date & Heure</th>
+          <th>Patient</th>
+          <th>Médecin</th>
+          <th>Motif & Statut</th>
+          <th class="actions-head">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rv of filteredRendezVous">
+          <td>
+            <div class="datetime-info">
+              <div class="date-badge">
+                <lucide-icon [name]="CalendarIcon"></lucide-icon>
+                <span>{{ rv.date | date:'EEEE dd MMMM yyyy':'':'fr' }}</span>
+              </div>
+              <div class="time-label">
+                <lucide-icon [name]="Clock"></lucide-icon>
+                <span>{{ rv.heure }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="rv.patient as patient" class="patient-preview">
+              <div class="preview-avatar">{{ patient.nom?.[0] || '?' }}</div>
+              <div class="preview-details">
+                <span class="name">{{ patient.nom }} {{ patient.prenom }}</span>
+                <span class="phone">{{ patient.telephone }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="rv.medecin as med" class="doctor-preview">
+              <span class="doc-name">Dr. {{ med.nom }}</span>
+              <span class="doc-spec">{{ med.specialite }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="status-info">
+              <span class="motif-text">{{ rv.motif }}</span>
+              <span class="badge" [class]="getStatusClass(rv.statut)">{{ rv.statut }}</span>
+            </div>
+          </td>
+          <td class="actions-cell">
+            <div class="actions-group">
+              <a [routerLink]="['/rendezvous/edit', rv._id]" class="action-link edit" title="Modifier">
+                <lucide-icon [name]="Pencil"></lucide-icon>
+              </a>
+              <button (click)="deleteRV(rv)" class="action-link delete" title="Annuler">
+                <lucide-icon [name]="Trash2"></lucide-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredRendezVous.length === 0">
+          <td colspan="5">
+            <div class="empty-state">
+              <lucide-icon [name]="Search"></lucide-icon>
+              <p>Aucun rendez-vous ne correspond à vos critères.</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

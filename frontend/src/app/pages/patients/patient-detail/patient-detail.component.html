@@ -1,0 +1,72 @@
+<div class="container animate-fade-in">
+  <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 30px;">
+    <a routerLink="/patients" class="btn btn-outline" style="padding: 10px;"><i class="bi bi-arrow-left"></i></a>
+    <h1>Détails du Patient</h1>
+  </div>
+
+  <div *ngIf="patient" style="display: grid; grid-template-columns: 350px 1fr; gap: 30px;">
+
+    <!-- Colonne Profil -->
+    <div class="glass-card" style="padding: 30px; text-align: center; height: fit-content;">
+      <div class="photo-large" [style.background-image]="patient.photo ? 'url(' + patient.photo + ')' : 'none'">
+        <i *ngIf="!patient.photo" class="bi bi-person-circle" style="font-size: 5rem; color: #cbd5e1;"></i>
+      </div>
+      <h2 style="margin: 20px 0 5px 0;">{{ patient.nom }} {{ patient.prenom }}</h2>
+      <div style="color: var(--primary); font-weight: 600; margin-bottom: 25px;">Patient depuis le {{ patient.createdAt
+        | date:'MMMM yyyy':'':'fr' }}</div>
+
+      <div style="text-align: left; background: rgba(255,255,255,0.5); padding: 20px; border-radius: 15px;">
+        <div class="info-row">
+          <i class="bi bi-envelope"></i>
+          <span>{{ patient.email }}</span>
+        </div>
+        <div class="info-row">
+          <i class="bi bi-telephone"></i>
+          <span>{{ patient.telephone }}</span>
+        </div>
+      </div>
+
+      <a [routerLink]="['/patients/edit', patient._id]" class="btn btn-primary" style="width: 100%; margin-top: 25px;">
+        <i class="bi bi-pencil-square"></i> Modifier le profil
+      </a>
+    </div>
+
+    <!-- Colonne Historique -->
+    <div class="glass-card" style="padding: 30px;">
+      <h3 style="margin-bottom: 25px;"><i class="bi bi-clock-history"></i> Historique des Rendez-vous</h3>
+
+      <div *ngIf="history.length === 0" style="text-align: center; padding: 50px; color: var(--text-muted);">
+        <i class="bi bi-calendar-x" style="font-size: 3rem; display: block; margin-bottom: 15px;"></i>
+        Aucun rendez-vous enregistré pour ce patient.
+      </div>
+
+      <table *ngIf="history.length > 0">
+        <thead>
+          <tr>
+            <th>Date & Heure</th>
+            <th>Médecin</th>
+            <th>Motif</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let rv of history">
+            <td>
+              <div style="font-weight: 600;">{{ rv.date | date:'dd/MM/yyyy' }}</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">{{ rv.heure }}</div>
+            </td>
+            <td>
+              <div style="font-weight: 600;">Dr. {{ rv.medecin?.nom || 'Inconnu' }}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">{{ rv.medecin?.specialite }}</div>
+            </td>
+            <td>{{ rv.motif }}</td>
+            <td>
+              <span class="status-badge" [class]="rv.statut.toLowerCase().replace(' ', '-')">{{ rv.statut }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

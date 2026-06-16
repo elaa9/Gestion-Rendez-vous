@@ -1,0 +1,13 @@
+.photo-preview {
+      width: 150px;
+      height: 150px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      border: 3px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }

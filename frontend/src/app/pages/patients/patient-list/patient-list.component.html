@@ -1,0 +1,87 @@
+<div class="container animate-fade-in">
+  <header class="page-header">
+    <div>
+      <h1>Base de données Patients</h1>
+      <p class="subtitle">Gérez et consultez les dossiers de vos patients.</p>
+    </div>
+    <a routerLink="/patients/new" class="btn btn-primary">
+      <lucide-icon [name]="UserPlus"></lucide-icon>
+      <span>Nouveau Patient</span>
+    </a>
+  </header>
+
+  <div class="glass-card table-controls">
+    <div class="search-box">
+      <lucide-icon [name]="Search" class="search-icon"></lucide-icon>
+      <input type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Rechercher par nom, prénom ou email...">
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-outline"><lucide-icon [name]="Filter"></lucide-icon> Filtrer</button>
+    </div>
+  </div>
+
+  <div class="glass-card table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Identité du Patient</th>
+          <th>Contact</th>
+          <th>Date de Naissance</th>
+          <th>Dernière Visite</th>
+          <th class="actions-head">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filteredPatients">
+              <td>
+                <div class="patient-profile">
+                  <div class="avatar-box">
+                    <img *ngIf="p.photo && isValidImage(p.photo)" [src]="p.photo" class="avatar-img" (error)="onImageError($event)">
+                    <div *ngIf="!p.photo || !isValidImage(p.photo)" class="avatar-initials">
+                      {{ getInitials(p) }}
+                    </div>
+                  </div>
+                  <div class="profile-info">
+                    <span class="full-name">{{ p.nom }} {{ p.prenom }}</span>
+                    <span class="id-badge">ID-{{ p._id?.slice(-4) }}</span>
+                  </div>
+                </div>
+              </td>
+          <td>
+            <div class="contact-info">
+              <span class="info-item"><lucide-icon [name]="Phone"></lucide-icon> {{ p.telephone }}</span>
+              <span class="info-item secondary"><lucide-icon [name]="Mail"></lucide-icon> {{ p.email }}</span>
+            </div>
+          </td>
+          <td>
+            <span>{{ p.dateNaissance | date:'dd/MM/yyyy' }}</span>
+          </td>
+          <td>
+            <span class="badge badge-primary">Aujourd'hui</span>
+          </td>
+          <td class="actions-cell">
+            <div class="actions-group">
+              <a [routerLink]="['/patients', p._id]" class="action-link view" title="Dossier Médical">
+                <lucide-icon [name]="Eye"></lucide-icon>
+              </a>
+              <a [routerLink]="['/patients/edit', p._id]" class="action-link edit" title="Modifier">
+                <lucide-icon [name]="Pencil"></lucide-icon>
+              </a>
+              <button (click)="deletePatient(p)" class="action-link delete" title="Supprimer">
+                <lucide-icon [name]="Trash2"></lucide-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredPatients.length === 0">
+          <td colspan="5">
+            <div class="empty-results">
+              <lucide-icon [name]="Search"></lucide-icon>
+              <p>Aucun patient ne correspond à votre recherche.</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

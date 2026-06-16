@@ -1,0 +1,101 @@
+  .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px; }
+  .subtitle { color: var(--text-muted); font-size: 1.1rem; }
+
+  .filters-card { padding: 25px; margin-bottom: 25px; }
+  .filter-group { display: grid; grid-template-columns: 1fr 1fr auto; gap: 20px; align-items: flex-end; }
+  .filter-item label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+
+  .input-with-icon { position: relative; display: flex; align-items: center; }
+  .input-with-icon lucide-icon { position: absolute; left: 12px; width: 16px; color: var(--primary); }
+  .input-with-icon input, .input-with-icon select { padding-left: 40px; background: white; }
+
+  .table-wrapper { padding: 10px; overflow: hidden; }
+
+  .datetime-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    border-radius: 12px;
+    border-left: 3px solid var(--primary);
+    max-width: 200px;
+  }
+
+  .date-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  }
+
+  .date-badge lucide-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .time-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    font-weight: 700;
+    padding: 6px 10px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+  }
+
+  .time-label lucide-icon {
+    width: 14px;
+    color: var(--primary);
+  }
+
+  .patient-preview { display: flex; align-items: center; gap: 12px; }
+  .preview-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; }
+  .preview-details { display: flex; flex-direction: column; }
+  .preview-details .name { font-weight: 700; font-size: 0.9rem; }
+  .preview-details .phone { font-size: 0.75rem; color: var(--text-muted); }
+
+  .doctor-preview { display: flex; flex-direction: column; }
+  .doc-name { font-weight: 700; font-size: 0.9rem; color: var(--text-main); }
+  .doc-spec { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+  .status-info { display: flex; flex-direction: column; gap: 6px; }
+  .motif-text { font-size: 0.85rem; font-weight: 500; color: var(--text-main); }
+
+  .badge-confirm { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+  .badge-pending { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+  .badge-cancel { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+  .actions-head { text-align: right; padding-right: 30px; }
+  .actions-cell { text-align: right; padding-right: 20px; }
+  .actions-group { display: flex; justify-content: flex-end; gap: 10px; }
+
+  .action-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-light);
+    color: var(--text-muted);
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .action-link:hover { transform: translateY(-3px); color: white; }
+  .action-link.edit:hover { background: var(--primary); box-shadow: 0 8px 16px var(--primary-glow); }
+  .action-link.delete:hover { background: var(--danger); box-shadow: 0 8px 16px rgba(239, 68, 68, 0.3); }
+
+  .empty-state { padding: 60px; text-align: center; color: var(--text-muted); }
+  .empty-state lucide-icon { width: 48px; height: 48px; margin-bottom: 15px; opacity: 0.2; }

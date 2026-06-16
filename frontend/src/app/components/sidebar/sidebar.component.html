@@ -1,0 +1,51 @@
+    <aside *ngIf="authService.isLoggedIn()" class="sidebar glass-card" [class.collapsed]="isCollapsed">
+      <div class="sidebar-header">
+        <div class="logo">
+          <lucide-icon [name]="HeartPulse" class="logo-icon"></lucide-icon>
+          <span class="logo-text">MedFlow</span>
+        </div>
+        <button class="toggle-btn" (click)="toggleSidebar()">
+          <lucide-icon [name]="isCollapsed ? Menu : X"></lucide-icon>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <span class="section-title">Principal</span>
+          <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+            <lucide-icon [name]="LayoutDashboard"></lucide-icon>
+            <span class="nav-text">Tableau de Bord</span>
+          </a>
+          <a routerLink="/rendezvous" routerLinkActive="active" class="nav-item">
+            <lucide-icon [name]="CalendarDays"></lucide-icon>
+            <span class="nav-text">Agenda</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <span class="section-title">Gestion</span>
+          <a routerLink="/patients" routerLinkActive="active" class="nav-item">
+            <lucide-icon [name]="Users"></lucide-icon>
+            <span class="nav-text">Patients</span>
+          </a>
+          <a routerLink="/medecins" routerLinkActive="active" class="nav-item">
+            <lucide-icon [name]="UserRound"></lucide-icon>
+            <span class="nav-text">Médecins</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info" *ngIf="!isCollapsed">
+          <div class="avatar">{{ (authService.currentUser | async)?.user?.username?.[0] }}</div>
+          <div class="details">
+            <span class="username">{{ (authService.currentUser | async)?.user?.username }}</span>
+            <span class="role">{{ (authService.currentUser | async)?.user?.role }}</span>
+          </div>
+        </div>
+        <button (click)="onLogout()" class="logout-btn" title="Déconnexion">
+          <lucide-icon [name]="LogOut"></lucide-icon>
+          <span class="nav-text" *ngIf="!isCollapsed">Déconnexion</span>
+        </button>
+      </div>
+    </aside>

@@ -1,0 +1,20 @@
+ <nav *ngIf="authService.isLoggedIn()" class="glass-card" style="margin: 20px; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-radius: 20px;">
+      <div class="logo" style="font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        <i class="bi bi-heart-pulse-fill"></i> MedFlow
+      </div>
+      <div class="nav-links" style="display: flex; gap: 25px;">
+        <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">Tableau de bord</a>
+        <a routerLink="/patients" routerLinkActive="active" class="nav-item">Patients</a>
+        <a routerLink="/medecins" routerLinkActive="active" class="nav-item">Médecins</a>
+        <a routerLink="/rendezvous" routerLinkActive="active" class="nav-item">Rendez-vous</a>
+      </div>
+      <div class="user-profile" style="display: flex; align-items: center; gap: 15px;">
+        <div style="text-align: right;">
+          <div style="font-size: 0.9rem; font-weight: 700;">{{ (authService.currentUser | async)?.user?.username }}</div>
+          <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: capitalize;">{{ (authService.currentUser | async)?.user?.role }}</div>
+        </div>
+        <button (click)="onLogout()" class="logout-btn" title="Déconnexion">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </div>
+    </nav>

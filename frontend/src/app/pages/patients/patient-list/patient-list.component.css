@@ -1,0 +1,191 @@
+ .page-header {
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-end;
+   margin-bottom: 35px;
+ }
+
+ .subtitle {
+   color: var(--text-muted);
+   font-size: 1.1rem;
+ }
+
+ .table-controls {
+   padding: 15px 25px;
+   margin-bottom: 25px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 20px;
+ }
+
+ .search-box {
+   position: relative;
+   flex: 1;
+   max-width: 500px;
+ }
+
+ .search-icon {
+   position: absolute;
+   left: 15px;
+   top: 50%;
+   transform: translateY(-50%);
+   color: var(--text-muted);
+   width: 18px;
+ }
+
+ .search-box input {
+   padding-left: 45px;
+   background: white;
+ }
+
+ .table-wrapper {
+   padding: 10px;
+   overflow: hidden;
+ }
+
+ .patient-profile {
+   display: flex;
+   align-items: center;
+   gap: 15px;
+ }
+
+ .avatar-box {
+   width: 48px;
+   height: 48px;
+   border-radius: 14px;
+   overflow: hidden;
+   background: var(--primary);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border: 2px solid white;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+ }
+
+ .avatar-img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+ }
+
+ .avatar-initials {
+   color: white;
+   font-weight: 800;
+   font-size: 0.9rem;
+ }
+
+ .profile-info {
+   display: flex;
+   flex-direction: column;
+ }
+
+ .full-name {
+   font-weight: 700;
+   color: var(--text-main);
+   font-size: 0.95rem;
+ }
+
+ .id-badge {
+   font-size: 0.7rem;
+   color: var(--text-muted);
+   font-weight: 600;
+   text-transform: uppercase;
+ }
+
+ .contact-info,
+ .date-info {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   font-size: 0.9rem;
+   font-weight: 500;
+ }
+
+ .info-item {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+ }
+
+ .info-item lucide-icon,
+ .date-info lucide-icon {
+   width: 14px;
+   color: var(--primary);
+ }
+
+ .info-item.secondary {
+   font-size: 0.8rem;
+   color: var(--text-muted);
+ }
+
+ .actions-head {
+   text-align: right;
+   padding-right: 30px;
+ }
+
+ .actions-cell {
+   text-align: right;
+   padding-right: 20px;
+ }
+
+ .actions-group {
+   display: flex;
+   justify-content: flex-end;
+   gap: 10px;
+ }
+
+ .action-link {
+   width: 38px;
+   height: 38px;
+   border-radius: 12px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: var(--bg-light);
+   color: var(--text-muted);
+   transition: all 0.3s;
+   border: none;
+   cursor: pointer;
+ }
+
+ .action-link lucide-icon {
+   width: 18px;
+ }
+
+ .action-link:hover {
+   transform: translateY(-3px);
+   color: white;
+ }
+
+ .action-link.view:hover {
+   background: var(--primary);
+   box-shadow: 0 8px 16px var(--primary-glow);
+ }
+
+ .action-link.edit:hover {
+   background: var(--warning);
+   box-shadow: 0 8px 16px rgba(245, 158, 11, 0.3);
+ }
+
+ .action-link.delete:hover {
+   background: var(--danger);
+   box-shadow: 0 8px 16px rgba(239, 68, 68, 0.3);
+ }
+
+ .empty-results {
+   padding: 60px;
+   text-align: center;
+   color: var(--text-muted);
+ }
+
+ .info-item lucide-icon {
+   margin-right: 8px;
+ }
+
+ .empty-results lucide-icon {
+   width: 48px;
+   height: 48px;
+   margin-bottom: 15px;
+   opacity: 0.2;
+ }

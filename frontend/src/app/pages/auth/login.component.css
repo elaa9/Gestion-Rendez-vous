@@ -1,0 +1,174 @@
+.login-page {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      min-height: 100vh;
+      background: var(--bg-light);
+    }
+
+    .login-left {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: white;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-left::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                  radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--primary);
+    }
+
+    .brand-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      color: white;
+      background: none;
+      -webkit-text-fill-color: initial;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      margin-bottom: 40px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .feature-item lucide-icon {
+      color: var(--success);
+      width: 24px;
+      height: 24px;
+    }
+
+    .login-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 480px;
+      padding: 50px;
+    }
+
+    .card-header {
+      margin-bottom: 40px;
+    }
+
+    .card-header h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .card-header p {
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper lucide-icon {
+      position: absolute;
+      left: 15px;
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+    }
+
+    .input-wrapper input {
+      padding-left: 50px;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 30px;
+    }
+
+    .forgot-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .w-full { width: 100%; }
+
+    .card-footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .login-page {
+        grid-template-columns: 1fr;
+      }
+      .login-left {
+        display: none;
+      }
+    }

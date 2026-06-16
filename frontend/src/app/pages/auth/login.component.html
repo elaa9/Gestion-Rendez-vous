@@ -1,0 +1,60 @@
+<div class="login-page">
+      <div class="login-left">
+        <div class="brand">
+          <lucide-icon [name]="HeartPulse" class="brand-icon"></lucide-icon>
+          <span class="brand-name">MedFlow</span>
+        </div>
+
+        <div class="hero-content">
+          <h1>La gestion médicale <span class="text-gradient">simplifiée.</span></h1>
+          <p>Une plateforme intelligente pour les professionnels de santé. Gérez vos patients et vos rendez-vous en toute sérénité.</p>
+
+          <div class="features">
+            <div class="feature-item">
+              <lucide-icon [name]="ShieldCheck"></lucide-icon>
+              <span>Sécurisé & Conforme</span>
+            </div>
+            <div class="feature-item">
+              <lucide-icon [name]="Stethoscope"></lucide-icon>
+              <span>Dossiers Patients complets</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-right">
+        <div class="glass-card login-card animate-fade-in">
+          <div class="card-header">
+            <h2>Connexion</h2>
+            <p>Veuillez entrer vos identifiants pour continuer.</p>
+          </div>
+
+          <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+            <div class="form-group">
+              <label>Email Professionnel</label>
+              <div class="input-wrapper">
+                <lucide-icon [name]="Mail"></lucide-icon>
+                <input type="text" [(ngModel)]="credentials.username" name="username" required placeholder="nom@medflow.com">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Mot de passe</label>
+              <div class="input-wrapper">
+                <lucide-icon [name]="Lock"></lucide-icon>
+                <input type="password" [(ngModel)]="credentials.password" name="password" required placeholder="••••••••">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" [disabled]="!loginForm.valid">
+              <span>Se connecter</span>
+              <lucide-icon [name]="ArrowRight"></lucide-icon>
+            </button>
+          </form>
+
+          <div class="card-footer">
+            <p>&copy; 2026 MedFlow Systems. Tous droits réservés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
